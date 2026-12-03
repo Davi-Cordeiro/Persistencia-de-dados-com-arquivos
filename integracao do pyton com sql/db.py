@@ -52,3 +52,18 @@ def criar_estudante(nome, idade):
 
     conn.commit()
     conn.close()
+
+def listar_estudantes():
+    conn = conectar()
+    cursor = conn.cursor()
+
+    cursor.execute(
+        """
+            SELECT * FROM estudantes
+        """
+    )
+
+    estudantes = cursor.fetchall()
+
+    for estudante in estudantes:
+        print(estudante)
