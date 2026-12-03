@@ -70,3 +70,7 @@ def listar_estudantes():
             
     conn.commit()
     conn.close()
+
+def criar_matricula(estudante_id, nome_disciplina):
+    conn = conectar()
+    cursor = conn.cursor
