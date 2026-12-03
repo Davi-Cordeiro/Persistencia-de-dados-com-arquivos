@@ -74,3 +74,27 @@ def listar_estudantes():
 def criar_matricula(estudante_id, nome_disciplina):
     conn = conectar()
     cursor = conn.cursor
+    cursor.execute(
+        """
+            INSERT INTO matricula(estudante_id, nome_disciplina)\
+            VALUES(?,?)
+        """, estudante_id, nome_disciplina
+    )
+
+def listar_matriculas():
+    conn = conectar()
+    cursor = conn.cursor
+    cursor.execute(
+        """
+            SELECT matricula.id, estudantes.nome, matriculas.nome_disciplina 
+            FROM mastricula
+            JOIN estudantes ON matricula.estudante_id = estudante.id
+
+        """
+    )
+
+    matriculas = cursor.fetchall()
+    for matricula in matriculas:
+        print(matricula)
+
+    
