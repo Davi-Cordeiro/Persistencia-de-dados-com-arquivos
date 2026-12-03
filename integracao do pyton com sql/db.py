@@ -67,3 +67,6 @@ def listar_estudantes():
 
     for estudante in estudantes:
         print(estudante)
+            
+    conn.commit()
+    conn.close()
